@@ -235,7 +235,11 @@ export function ReferenceHome({ content: c }: { content: HomeContent }) {
               </div>
             </div>
             {c.journey.stages.map((stage, i) => (
-              <div key={stage.id} data-weg-m="" className="r-weg__m">
+              <div
+                key={stage.id}
+                data-weg-m=""
+                className={cx('r-weg__m', i % 2 === 0 && 'r-weg__m--flip')}
+              >
                 <MediaSlot
                   slot={stage.media}
                   sizes="(min-width: 820px) 330px, 42vw"

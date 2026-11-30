@@ -1152,7 +1152,9 @@
       opacity 800ms ease,
       transform 1000ms var(--r-ease);
   }
-  .r-weg__m:nth-child(even) {
+  /* side by stage index (set in markup), never :nth-child — the map engine inserts route pieces
+     and tiles as siblings, which flipped every stage in Safari after the route was laid out */
+  .r-weg__m--flip {
     flex-direction: row-reverse;
   }
   .r-weg__img {
